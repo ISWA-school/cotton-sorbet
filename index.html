@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cotton Sorbet - Spun Fun, Cool Bliss</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --pink: #ff9eb5;
+            --blue: #7ed4ff;
+            --light-pink: #fff0f5;
+            --light-blue: #f0f9ff;
+            --dark-pink: #e75480;
+            --dark-blue: #4a90e2;
+            --white: #ffffff;
+            --text: #333333;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--light-pink) 0%, var(--light-blue) 100%);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(135deg, var(--pink), var(--blue));
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .logo-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid white;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            background: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.3rem;
+            color: var(--pink);
+        }
+        
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .slogan {
+            font-size: 0.9rem;
+            font-style: italic;
+            opacity: 0.9;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.2rem;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 0.5rem 0.8rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            white-space: nowrap;
+        }
+        
+        nav a:hover {
+            background: rgba(255,255,255,0.2);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.3rem;
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 8rem 1.5rem 4rem;
+            text-align: center;
+            background: rgba(255,255,255,0.9);
+        }
+        
+        .hero h1 {
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--dark-pink), var(--dark-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .hero p {
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto 2.5rem;
+            color: #555;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--pink), var(--blue));
+            color: white;
+            padding: 0.8rem 1.8rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            transition: all 0.3s ease;
+            margin: 0.5rem;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+        }
+        
+        /* Products Section */
+        .section {
+            padding: 4rem 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            font-size: 1.8rem;
+            color: var(--dark-pink);
+        }
+        
+        .blue-title {
+            color: var(--dark-blue);
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            text-align: center;
+            cursor: pointer;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.12);
+        }
+        
+        .product-image {
+            height: 160px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 3.5rem;
+        }
+        
+        .cotton-candy-bg {
+            background: linear-gradient(135deg, var(--pink), #ff69b4);
+        }
+        
+        .sorbet-bg {
+            background: linear-gradient(135deg, var(--blue), #1e90ff);
+        }
+        
+        .raffle-bg {
+            background: linear-gradient(135deg, gold, orange);
+        }
+        
+        .product-content {
+            padding: 1.5rem;
+        }
+        
+        .product-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+            color: var(--text);
+        }
+        
+        .product-price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 1rem 0;
+            color: var(--dark-pink);
+        }
+        
+        .blue-price {
+            color: var(--dark-blue);
+        }
+        
+        .product-description {
+            color: #666;
+            margin-bottom: 1.2rem;
+            font-size: 0.9rem;
+        }
+        
+        /* About Us Section */
+        .team {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2.5rem;
+            margin-top: 2rem;
+        }
+        
+        .team-member {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            width: 300px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+        }
+        
+        .team-member:hover {
+            transform: translateY(-5px);
+        }
+        
+        .member-image {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin: 0 auto 1.5rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2.5rem;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .max-bg {
+            background: linear-gradient(135deg, #ff7f50, #ff4500);
+        }
+        
+        .ian-bg {
+            background: linear-gradient(135deg, #008000, #32cd32);
+        }
+        
+        .kyle-bg {
+            background: linear-gradient(135deg, #4b0082, #9370db);
+        }
+        
+        .member-name {
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+            color: var(--text);
+        }
+        
+        .member-role {
+            color: var(--dark-pink);
+            font-weight: bold;
+            margin-bottom: 1.2rem;
+            font-size: 1rem;
+        }
+        
+        .member-description {
+            color: #666;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+        
+        /* Product Detail Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            max-width: 500px;
+            width: 90%;
+            padding: 2.5rem;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 1.2rem;
+            right: 1.5rem;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #999;
+        }
+        
+        .close-modal:hover {
+            color: var(--dark-pink);
+        }
+        
+        .modal-title {
+            color: var(--dark-pink);
+            margin-bottom: 1.2rem;
+            font-size: 1.5rem;
+        }
+        
+        .modal-ingredients {
+            background: var(--light-blue);
+            padding: 1.2rem;
+            border-radius: 10px;
+            margin: 1.5rem 0;
+        }
+        
+        .modal-ingredients h4 {
+            color: var(--dark-blue);
+            margin-bottom: 0.8rem;
+        }
+        
+        /* Features Section */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .feature {
+            text-align: center;
+            padding: 2rem 1.2rem;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .feature:hover {
+            transform: translateY(-3px);
+        }
+        
+        .feature-icon {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+            color: var(--dark-pink);
+        }
+        
+        .blue-icon {
+            color: var(--dark-blue);
+        }
+        
+        .feature-title {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            color: var(--text);
+        }
+        
+        .feature p {
+            font-size: 0.9rem;
+            color: #666;
+            line-height: 1.5;
+        }
+        
+        /* Benefits Section */
+        .benefits {
+            background: linear-gradient(135deg, var(--light-pink), var(--light-blue));
+            border-radius: 15px;
+            padding: 2.5rem;
+            margin-top: 3rem;
+        }
+        
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .benefit-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.2rem;
+        }
+        
+        .benefit-icon {
+            font-size: 1.5rem;
+            color: var(--dark-pink);
+            margin-top: 0.2rem;
+            flex-shrink: 0;
+        }
+        
+        .benefit-content h4 {
+            color: var(--dark-pink);
+            margin-bottom: 0.8rem;
+        }
+        
+        .benefit-content p {
+            color: #666;
+            line-height: 1.5;
+        }
+        
+        /* Location Section */
+        .location {
+            text-align: center;
+            padding: 2.5rem 1.5rem;
+            background: linear-gradient(135deg, var(--light-pink), var(--light-blue));
+            border-radius: 15px;
+            margin-top: 1rem;
+        }
+        
+        .location h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: var(--dark-pink);
+        }
+        
+        .location p {
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.5;
+        }
+        
+        .days {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .day {
+            background: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+        }
+        
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--pink), var(--blue));
+            color: white;
+            text-align: center;
+            padding: 3rem 1.5rem;
+            margin-top: 4rem;
+        }
+        
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--dark-pink);
+            text-decoration: none;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icon:hover {
+            transform: scale(1.1);
+        }
+        
+        .copyright {
+            margin-top: 1.5rem;
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+        
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .logo {
+                flex-direction: column;
+                text-align: center;
+                gap: 8px;
+            }
+            
+            .slogan {
+                display: none;
+            }
+            
+            .desktop-nav {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+                position: absolute;
+                top: 1rem;
+                right: 1.5rem;
+            }
+            
+            .mobile-nav {
+                display: none;
+                width: 100%;
+                text-align: center;
+                padding-top: 1rem;
+            }
+            
+            .mobile-nav.active {
+                display: block;
+            }
+            
+            .mobile-nav ul {
+                flex-direction: column;
+                gap: 0.8rem;
+            }
+            
+            .mobile-nav a {
+                font-size: 1rem;
+                padding: 0.8rem;
+            }
+            
+            .hero {
+                padding: 9rem 1rem 3rem;
+            }
+            
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .section {
+                padding: 3rem 1rem;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+            
+            .products-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .team {
+                flex-direction: column;
+                align-items: center;
+                gap: 2rem;
+            }
+            
+            .team-member {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .features {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            
+            .benefits-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            
+            .days {
+                flex-direction: column;
+                align-items: center;
+                gap: 0.8rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header-container {
+                padding: 0 1rem;
+            }
+            
+            .logo-text {
+                font-size: 1.3rem;
+            }
+            
+            nav ul {
+                gap: 0.8rem;
+            }
+            
+            nav a {
+                font-size: 0.85rem;
+                padding: 0.4rem 0.7rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <div class="logo-img">
+    <img src="logo.png" alt="Cotton Sorbet Logo" style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover;">
+</div>
+                <div>
+                    <div class="logo-text">Cotton Sorbet</div>
+                    <div class="slogan">Spun Fun, Cool Bliss</div>
+                </div>
+            </div>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <!-- Only one navigation menu - no duplicates -->
+            <nav class="desktop-nav">
+                <ul>
+                    <li><a href="#products">Our Treats</a></li>
+                    <li><a href="#about">Our Team</a></li>
+                    <li><a href="#why-us">Why Choose Us</a></li>
+                    <li><a href="#location">Find Us</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation (only shows on mobile) -->
+    <nav class="mobile-nav" id="mobileNav">
+        <ul>
+            <li><a href="#products">Our Treats</a></li>
+            <li><a href="#about">Our Team</a></li>
+            <li><a href="#why-us">Why Choose Us</a></li>
+            <li><a href="#location">Find Us</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Sweet Treats for Everyone!</h1>
+        <p>Delicious cotton candy and refreshing mango sorbet - the perfect treats for any day!</p>
+        <a href="#products" class="cta-button">See Our Treats</a>
+        <a href="#location" class="cta-button">Visit Our Stall</a>
+    </section>
+
+    <!-- Products Section -->
+    <section class="section" id="products">
+        <h2 class="section-title">Our Delicious Treats</h2>
+        <div class="products-grid">
+            <div class="product-card" onclick="openModal('cotton-candy')">
+                <div class="product-image cotton-candy-bg">
+                    <i class="fas fa-cloud"></i>
+                </div>
+                <div class="product-content">
+                    <h3 class="product-title">Cotton Candy</h3>
+                    <p class="product-description">Sweet, fluffy clouds of joy! Perfect for kids and the young at heart.</p>
+                    <div class="product-price">$2</div>
+                    <button class="cta-button">Learn More</button>
+                </div>
+            </div>
+            
+            <div class="product-card" onclick="openModal('sorbet')">
+                <div class="product-image sorbet-bg">
+                    <i class="fas fa-stroopwafel"></i>
+                </div>
+                <div class="product-content">
+                    <h3 class="product-title">Mango Sorbet</h3>
+                    <p class="product-description">Our signature flavor! Refreshing, natural, and low in sugar.</p>
+                    <div class="product-price blue-price">$3</div>
+                    <button class="cta-button">Learn More</button>
+                </div>
+            </div>
+            
+            <div class="product-card" onclick="openModal('raffle')">
+                <div class="product-image raffle-bg">
+                    <i class="fas fa-ticket-alt"></i>
+                </div>
+                <div class="product-content">
+                    <h3 class="product-title">Raffle Tickets</h3>
+                    <p class="product-description">Try your luck! Amazing prizes to be won.</p>
+                    <div class="product-price">$1</div>
+                    <button class="cta-button">Learn More</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section class="section" id="about">
+        <h2 class="section-title blue-title">Meet Our Team</h2>
+        <div class="team">
+            <div class="team-member">
+                <div class="member-image max-bg">M</div>
+                <h3 class="member-name">Max</h3>
+                <div class="member-role">Operations & Finance</div>
+                <p class="member-description">Full Australian who used to be first in Australia in Ninja Warrior. Now focuses on soccer and business operations.</p>
+            </div>
+            
+            <div class="team-member">
+                <div class="member-image ian-bg">I</div>
+                <h3 class="member-name">Ian</h3>
+                <div class="member-role">Marketing & Strategy</div>
+                <p class="member-description">From Brazil and passionate about sports. Confident in our business success and handles our marketing approach.</p>
+            </div>
+            
+            <div class="team-member">
+                <div class="member-image kyle-bg">K</div>
+                <h3 class="member-name">Kyle</h3>
+                <div class="member-role">Creative & Research</div>
+                <p class="member-description">Focuses on customer feedback and advertising. Creates materials that connect with our customers.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section class="section" id="why-us">
+        <h2 class="section-title">Why Choose Cotton Sorbet</h2>
+        
+        <div class="features">
+            <div class="feature">
+                <div class="feature-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <h3 class="feature-title">For All Ages</h3>
+                <p>We offer sweet cotton candy for younger customers and healthy mango sorbet for older audiences</p>
+            </div>
+            
+            <div class="feature">
+                <div class="feature-icon blue-icon">
+                    <i class="fas fa-leaf"></i>
+                </div>
+                <h3 class="feature-title">Natural Ingredients</h3>
+                <p>Our mango sorbet is made with natural ingredients and contains no artificial colors</p>
+            </div>
+            
+            <div class="feature">
+                <div class="feature-icon">
+                    <i class="fas fa-crown"></i>
+                </div>
+                <h3 class="feature-title">Unique Selection</h3>
+                <p>The only business at school offering both cotton candy and healthy sorbet options</p>
+            </div>
+        </div>
+        
+        <div class="benefits">
+            <h3 style="text-align: center; color: var(--dark-blue); margin-bottom: 2rem;">What Makes Us Special</h3>
+            <div class="benefits-grid">
+                <div class="benefit-item">
+                    <div class="benefit-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="benefit-content">
+                        <h4>Quality Focus</h4>
+                        <p>We offer only one sorbet flavor - mango - to ensure the highest quality and freshness in every serving</p>
+                    </div>
+                </div>
+                
+                <div class="benefit-item">
+                    <div class="benefit-icon">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <div class="benefit-content">
+                        <h4>Colorful Experience</h4>
+                        <p>Our pink and blue branding creates a fun, inviting atmosphere that appeals to all customers</p>
+                    </div>
+                </div>
+                
+                <div class="benefit-item">
+                    <div class="benefit-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <div class="benefit-content">
+                        <h4>Health Conscious</h4>
+                        <p>Our mango sorbet is low in sugar, providing a refreshing treat without the guilt</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location Section -->
+    <section class="section" id="location">
+        <div class="location">
+            <h3>Find Our Stall</h3>
+            <p>Visit us at the school walkway where hotdogs are usually sold</p>
+            
+            <h3 style="margin-top: 2rem;">Operating Days</h3>
+            <div class="days">
+                <div class="day">December 2nd</div>
+                <div class="day">December 3rd</div>
+                <div class="day">December 4th</div>
+                <div class="day">December 5th</div>
+            </div>
+            
+            <p style="margin-top: 2rem; font-style: italic;">We can't wait to serve you!</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-logo">Cotton Sorbet</div>
+        <p>Spun Fun, Cool Bliss</p>
+        
+        <div class="social-links">
+            <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-icon"><i class="fab fa-tiktok"></i></a>
+        </div>
+        
+        <p class="copyright">&copy; 2025 Cotton Sorbet - School Business Project</p>
+    </footer>
+
+    <!-- Product Detail Modals -->
+    <div id="cotton-candy-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('cotton-candy')">&times;</span>
+            <h3 class="modal-title">Cotton Candy</h3>
+            <p>Our classic sweet treat that brings joy to everyone! Perfect for younger audiences who love colorful, sugary delights.</p>
+            
+            <div class="modal-ingredients">
+                <h4>What makes it special:</h4>
+                <ul>
+                    <li>Vibrant pink and blue colors</li>
+                    <li>Sweet and fluffy texture</li>
+                    <li>Classic favorite for kids</li>
+                    <li>Perfect as a fun treat</li>
+                </ul>
+            </div>
+            
+            <p><strong>Price: $2</strong></p>
+            <p><em>Target audience: Primary school students and younger customers</em></p>
+        </div>
+    </div>
+
+    <div id="sorbet-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('sorbet')">&times;</span>
+            <h3 class="modal-title">Mango Sorbet</h3>
+            <p>Our signature refreshing treat! Made with natural ingredients and perfect for health-conscious customers.</p>
+            
+            <div class="modal-ingredients">
+                <h4>Ingredients & Features:</h4>
+                <ul>
+                    <li>Fresh mango flavor</li>
+                    <li>No artificial colors</li>
+                    <li>Low sugar content</li>
+                    <li>100% natural ingredients</li>
+                    <li>Refreshing and healthy</li>
+                </ul>
+            </div>
+            
+            <p><strong>Price: $3</strong></p>
+            <p><em>Target audience: Secondary students and health-conscious customers</em></p>
+            <p><strong>Note:</strong> We only offer one flavor - mango - to ensure quality and freshness!</p>
+        </div>
+    </div>
+
+    <div id="raffle-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('raffle')">&times;</span>
+            <h3 class="modal-title">Raffle Tickets</h3>
+            <p>Try your luck with our exciting raffle! Amazing prizes and only $1 per ticket.</p>
+            
+            <div class="modal-ingredients">
+                <h4>How it works:</h4>
+                <ul>
+                    <li>Only $1 per ticket</li>
+                    <li>Amazing prizes to be won</li>
+                    <li>Open to everyone</li>
+                    <li>Draw dates announced at stall</li>
+                </ul>
+            </div>
+            
+            <p><strong>Important:</strong> If fewer than 6 people participate, the raffle will be cancelled and all money will be refunded.</p>
+        </div>
+    </div>
+
+    <script>
+        // Mobile menu functionality
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileNav = document.getElementById('mobileNav');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileNav.classList.toggle('active');
+        });
+        
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.mobile-nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileNav.classList.remove('active');
+            });
+        });
+
+        // Modal functionality
+        function openModal(product) {
+            document.getElementById(`${product}-modal`).style.display = 'flex';
+        }
+        
+        function closeModal(product) {
+            document.getElementById(`${product}-modal`).style.display = 'none';
+        }
+        
+        // Close modal when clicking outside
+        window.addEventListener('click', (event) => {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+
+</html>
